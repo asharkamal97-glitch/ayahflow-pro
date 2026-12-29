@@ -31,7 +31,7 @@ import {
 import TrustStrip from '@/components/apk/TrustStrip';
 import ApkInstallGuide from '@/components/apk/ApkInstallGuide';
 import ScreenshotGallery from '@/components/gallery/ScreenshotGallery';
-import { trackApkDownloadClick } from '@/lib/analytics';
+import { trackApkDownloadClick, trackHeroListenClick } from '@/lib/analytics';
 import { usePlatform } from '@/lib/usePlatform';
 import MobileAppHome from '@/components/home/MobileAppHome';
 
@@ -172,18 +172,18 @@ export default function HomePage() {
             <div className="max-w-2xl flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-theme-elevated border border-theme-subtle text-theme-secondary text-xs font-semibold w-fit">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Apple-Inspired Spatial Audio & Quran Sanctuary</span>
+                <span>Listen in your browser</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-theme-primary leading-tight">
-                Quran Recitation + <br className="hidden sm:inline" />
+                Quran recitation with <br className="hidden sm:inline" />
                 <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-200 bg-clip-text text-transparent">
-                  Ambient Sounds
+                  rain or ocean waves
                 </span>
               </h2>
 
               <p className="text-xs sm:text-sm md:text-base text-theme-secondary leading-relaxed max-w-xl">
-                Find your peaceful soundscape with calming rain, ocean waves, and more.
+                Start a recitation, then choose Calm Rain or Ocean Waves below. You can also listen without background sounds.
               </p>
             </div>
 
@@ -210,6 +210,7 @@ export default function HomePage() {
                     togglePlay();
                   } else {
                     playSurah(SURAHS[0], selectedReciter);
+                    trackHeroListenClick();
                   }
                 }}
                 className="w-full py-2 px-4 rounded-xl bg-theme-elevated hover:bg-emerald-600 hover:text-white text-theme-primary text-xs font-semibold border border-theme-subtle transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -238,7 +239,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <p className="text-xs text-theme-secondary mt-0.5">
-                    Layer calming natural atmospheres beneath Holy Quran recitation for deep focus and tranquility.
+                    Choose a sound and adjust its volume. Select it again to turn it off.
                   </p>
                 </div>
 
@@ -258,6 +259,7 @@ export default function HomePage() {
                   return (
                     <button
                       key={sound.id}
+                      aria-pressed={isSelected}
                       onClick={() => {
                         if (isSelected) {
                           setSelectedAmbientSound(null);
@@ -359,7 +361,7 @@ export default function HomePage() {
                   <span>Download for Android (APK)</span>
                 </a>
                 <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 pl-2">
-                  Free • No ads • Privacy-friendly analytics
+                  Free Quran listening
                 </span>
               </div>
 
