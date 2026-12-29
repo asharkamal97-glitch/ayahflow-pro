@@ -28,3 +28,17 @@ export function trackApkDownloadClick(source: 'hero_cta' | 'downloads_page' | 'g
     console.debug('[Analytics] APK download event skipped:', err);
   }
 }
+
+let lastListenClickTime = -Infinity;
+
+// Count hero play requests only. Do not include track, reciter or user details.
+export function trackHeroListenClick() {
+  const now = Date.now();
+  if (now - lastListenClickTime < DEBOUNCE_MS) return;
+  lastListenClickTime = now;
+  try {
+    track('hero_listen_click');
+  } catch {
+    // Analytics failures must never interrupt the player.
+  }
+}
