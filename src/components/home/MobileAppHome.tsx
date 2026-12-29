@@ -108,9 +108,7 @@ export default function MobileAppHome() {
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">
               <h1 className="text-xl font-black tracking-tight text-theme-primary">AyahFlow</h1>
-              <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-gradient-to-r from-amber-500/20 to-emerald-500/20 text-amber-500 dark:text-amber-400 border border-amber-500/30">
-                Pro
-              </span>
+              <Link href="/pro" aria-label="Explore AyahFlow Pro" className="inline-flex items-center min-h-11 px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Pro</Link>
             </div>
             <span className="text-[10px] text-theme-muted font-medium">Quran Sanctuary & Ambience</span>
           </div>

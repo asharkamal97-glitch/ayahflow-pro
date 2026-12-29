@@ -86,6 +86,14 @@ export default function SettingsPage() {
         </p>
       </div>
 
+      <Link href="/pro" className="flex items-center justify-between gap-3 rounded-2xl bg-emerald-950 p-5 text-white">
+        <div>
+          <h2 className="font-bold text-amber-200">Explore AyahFlow Pro</h2>
+          <p className="mt-1 text-sm">Compare plans and upcoming features</p>
+        </div>
+        <ChevronRight aria-hidden="true" />
+      </Link>
+
       {/* SECTION 1: APPEARANCE */}
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
@@ -269,7 +277,7 @@ export default function SettingsPage() {
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-black text-theme-primary">AyahFlow</h3>
-              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-gradient-to-r from-amber-500/20 to-emerald-500/20 text-amber-500 dark:text-amber-400 border border-amber-500/30">Pro</span>
+              <Link href="/pro" aria-label="Explore AyahFlow Pro" className="inline-flex items-center min-h-11 px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Pro</Link>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-theme-elevated text-theme-muted uppercase font-semibold border border-theme-subtle ml-1">
                 v1.0.0
               </span>
